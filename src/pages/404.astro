@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import Portada from '../components/Portada.astro';
+---
+<Base titulo="Página no encontrada" descripcion="Esta ruta todavía no está en el mapa.">
+  <Portada titulo="Esta ruta no está en el mapa" migas={[{ texto: 'Página no encontrada' }]}>
+    <div class="acciones"><Boton href="/">Volver al inicio</Boton><Boton href="/experiencias/" tipo="linea">Ver experiencias</Boton></div>
+  </Portada>
+</Base>

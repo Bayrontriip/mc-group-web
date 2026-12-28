@@ -1,0 +1,90 @@
+---
+import Portada from '../components/Portada.astro';
+import cascada from '../assets/hd/cascada.jpg';
+import Base from '../layouts/Base.astro';
+import RutaFranja from '../components/RutaFranja.astro';
+import Boton from '../components/Boton.astro';
+import Cierre from '../components/Cierre.astro';
+const pasos = [
+  { t: 'Escuchar', x: 'Todo parte por una conversación. Quiénes viajan, qué celebran, qué les preocupa y qué no quieren repetir.', q: '¿Qué te gustaría contar cuando vuelvas?' },
+  { t: 'Diseñar a medida', x: 'Con esas respuestas armamos una propuesta para ese grupo y ese momento. Si algo no calza, se cambia.', q: '¿Esto se parece a ustedes?' },
+  { t: 'Seleccionar', x: 'Elegimos proveedores, lugares y servicios con criterio. En la mayoría de los casos, Claudia los prueba antes de ofrecerlos.', q: '¿Lo recomendaríamos a alguien cercano?' },
+  { t: 'Cuidar la calidad', x: 'Revisamos que lo acordado y lo entregado sean lo mismo. La coherencia es parte del servicio.', q: '¿Se cumple lo que prometimos?' },
+  { t: 'Acompañar', x: 'Hay una persona cerca antes, durante y después. No quedas a solas con un itinerario.', q: '¿Cómo lo vivieron?' },
+];
+const libro = [
+  { t: 'Tarifario abierto', x: 'Las tarifas se conversan a la vista. Sabes qué estás pagando y por qué.' },
+  { t: 'Costos transparentes', x: 'Cada parte de la propuesta se puede explicar. Si algo cambia, se informa.' },
+  { t: 'Condiciones por contrato', x: 'Los acuerdos quedan por escrito, para que ambas partes sepan a qué se comprometen.' },
+];
+---
+<Base clase="p-trabajo" titulo="Cómo trabajamos" descripcion="Escuchar, diseñar, seleccionar, cuidar y acompañar: el proceso de MC Group Chile y su modelo Open Book.">
+  <Portada titulo="Primero la pregunta, después el viaje" texto="Cinco paradas entre la primera conversación y el recuerdo que queda." migas={[{ texto: 'Cómo trabajamos' }]} foto={cascada} alt="Cascada entre rocas y pastos altos" forma="arco" />
+  <ol class="paradas" role="list">
+    {pasos.map((p) => (
+      <li>
+        <div class="caja">
+          <h2 class="t-enorme" data-rev>{p.t}</h2>
+          <div><p class="entrada">{p.x}</p><p class="pregunta">{p.q}</p></div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <RutaFranja forma="cordillera" />
+  <section class="openbook oscuro" data-tono="oscuro" id="open-book" data-pestanas aria-labelledby="ob-t">
+    <div class="caja rejilla">
+      <div class="texto">
+        <h2 id="ob-t" class="t-grande">Open Book: <b>el libro abierto</b></h2>
+        <p class="entrada">Es la forma en que MC Group entiende la confianza: que puedas ver lo que normalmente no se muestra.</p>
+        <div role="tablist" aria-labelledby="ob-t" aria-orientation="vertical">{libro.map((l, i) => <button type="button" role="tab" id={`ob-b${i}`} aria-controls={`ob-p${i}`}>{l.t}</button>)}</div>
+        <p class="pendiente">El detalle público de este modelo está por confirmar</p>
+      </div>
+      <div class="libro">
+        <span class="tapa" aria-hidden="true"></span>
+        {libro.map((_, i) => <span class="hoja" style={`--n:${i}`} aria-hidden="true"></span>)}
+        <div class="pagina">
+          {libro.map((l, i) => <article data-panel data-on={i === 0 ? '' : undefined} id={`ob-p${i}`}><h3 class="t-medio">{l.t}</h3><p>{l.x}</p></article>)}
+          <button type="button" class="btn btn-linea pasar" data-siguiente>Pasar la página</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Cierre titulo="La primera parada es escucharte" >
+    <Boton href="/categorias/" tipo="linea">Ver categorías de servicio</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-trabajo {
+  .paradas li { position: relative; padding-block: clamp(28px, 3.4vw, 52px); }
+  .paradas .caja { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 5vw, 90px); align-items: start; }
+  .paradas li + li .caja::before { content: ''; position: absolute; left: var(--gut); right: var(--gut); top: calc(clamp(28px, 3.4vw, 52px) * -1); border-top: 1px solid var(--linea); }
+  .paradas { padding-bottom: var(--aire); }
+  .paradas h2 { font-size: clamp(2.1rem, 5.4vw, 5rem); }
+  .pregunta { font: 600 1.25rem/1.4 var(--titulo); margin-top: 18px; padding-left: 40px; background: linear-gradient(var(--naranjo), var(--naranjo)) 0 0.85em / 26px 3px no-repeat; }
+  .openbook { position: relative; padding-block: var(--aire); overflow: hidden; }
+  .openbook .rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(40px, 6vw, 110px); align-items: center; }
+  .openbook .entrada { margin: 24px 0 32px; }
+  .openbook [role='tablist'] { flex-direction: column; margin-bottom: 32px; }
+  .openbook [role='tab'] { text-align: left; min-height: 60px; border-top: 1px solid var(--linea); font: 500 1.2rem/1.2 var(--interfaz); transition: padding-left 0.35s var(--sale), color 0.2s; }
+  .openbook [role='tab']:hover { color: var(--durazno); }
+  .openbook [role='tab'][aria-selected='true'] { color: var(--naranjo); padding-left: 20px; font-weight: 700; }
+  .libro { position: relative; perspective: 1800px; margin-left: 47%; aspect-ratio: 0.72; max-width: 460px; }
+  .tapa, .hoja, .pagina { position: absolute; inset: 0; transform-origin: 0 50%; border-radius: 0 34px 0 0; }
+  .tapa { background: var(--naranjo); transform: rotateY(-158deg) scale(1.02); }
+  .hoja { background: linear-gradient(90deg, #ddd, #fff 26%); border: 1px solid #ccc; transform: rotateY(calc(-148deg + var(--n) * 5deg)); transition: transform 0.9s var(--sale); opacity: 0.96; }
+  .libro .hoja:nth-of-type(n + 2) { z-index: 1; }
+  .openbook:not([data-activo='0']) .hoja { transform: rotateY(calc(-152deg + var(--n) * 6deg - var(--activo, 0) * 2deg)); }
+  .pagina { background: linear-gradient(90deg, #ddd, #fff 18%); color: var(--negro); padding: 13% 11% 9% 14%; display: flex; flex-direction: column; z-index: 2; }
+  .pagina article { padding-bottom: 20px; }
+  .pagina article p { margin-top: 18px; }
+  .pagina article[data-on] { animation: hoja 0.6s var(--sale); transform-origin: 0 50%; }
+  .pagina .pasar { margin-top: auto; color: var(--negro); align-self: flex-start; }
+  @media (scripting: none) { .libro { aspect-ratio: auto; } .pagina { position: static; } .pasar { display: none; } }
+  @media (max-width: 860px) {
+    .paradas .caja, .openbook .rejilla { grid-template-columns: 1fr; }
+    .libro { margin-left: 12%; max-width: 330px; }
+    .pagina h3 { font-size: 1.5rem; }
+  }
+}
+@keyframes hoja { from { opacity: 0; transform: rotateY(38deg); } }
+</style>

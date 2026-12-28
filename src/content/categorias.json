@@ -1,0 +1,8 @@
+[
+  { "id": "estandar", "orden": 1, "nombre": "Estándar", "icono": "estandar", "estado": "por-confirmar" },
+  { "id": "superior", "orden": 2, "nombre": "Superior", "icono": "superior", "estado": "por-confirmar" },
+  { "id": "deluxe", "orden": 3, "nombre": "Deluxe", "icono": "deluxe", "estado": "por-confirmar" },
+  { "id": "eco", "orden": 4, "nombre": "ECO", "icono": "eco", "estado": "por-confirmar" },
+  { "id": "eventos", "orden": 5, "nombre": "Eventos", "icono": "eventos", "estado": "por-confirmar" },
+  { "id": "founders", "orden": 6, "nombre": "Founders", "icono": "founders", "estado": "por-confirmar" }
+]

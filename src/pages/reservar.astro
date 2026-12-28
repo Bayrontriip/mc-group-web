@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import HotelTrazo from '../components/HotelTrazo.astro';
+import Calendario from '../components/Calendario.astro';
+import Datos from '../components/Datos.astro';
+import Envio from '../components/Envio.astro';
+import { u } from '../data/sitio';
+const lista = (await getCollection('experiencias')).sort((a, b) => a.data.orden - b.data.orden);
+const pasos = ['Experiencia', 'Fecha y personas', 'Tus datos', 'Enviar'];
+---
+<Base clase="p-reservar" titulo="Reservar" descripcion="Elige una experiencia, propón una fecha y envía tu solicitud de reserva a MC Group Chile.">
+  <Portada corta titulo="Reserva tu experiencia" texto="Cuatro pasos. Sin pagos en este sitio." migas={[{ texto: 'Reservar' }]} />
+  <div class="caja cuerpo">
+    <noscript><p class="aviso">Para reservar en línea necesitas activar JavaScript en tu navegador.</p></noscript>
+    <div data-modulo="reservar" class="flujo" hidden>
+      <nav class="avance" aria-label="Pasos de la reserva"><ol>{pasos.map((p, i) => <li><button type="button" data-ir={i} aria-label={`Paso ${i + 1}: ${p}`}><i aria-hidden="true">{i + 1}</i><span>{p}</span></button></li>)}</ol></nav>
+      <div class="rejilla" data-rejilla>
+        <form novalidate>
+          <fieldset data-paso>
+            <legend class="t-medio" tabindex="-1">¿Qué quieres vivir?</legend>
+            <p class="ayuda">Elige una o varias.</p>
+            <div class="laminas">
+              {lista.map((e) => (
+                <label class="lamina">
+                  <input type="checkbox" name="experiencias" value={e.id} data-nombre={e.data.titulo} />
+                  {e.data.foto ? <Foto src={e.data.foto} alt="" sizes="194px" /> : <div class="foto grafica"><HotelTrazo /></div>}
+                  <span>{e.data.titulo}</span>
+                </label>
+              ))}
+            </div>
+            <label class="casilla"><input type="checkbox" name="ayuda" /><span>Aún no lo sé, ayúdenme a elegir</span></label>
+          </fieldset>
+          <fieldset data-paso hidden>
+            <legend class="t-medio" tabindex="-1">¿Cuándo y cuántos viajan?</legend>
+            <div class="cuando">
+              <div>
+                <p class="ayuda">Marca un día, o el primero y el último. MC Group confirma la disponibilidad.</p>
+                <Calendario etiqueta="Fechas del viaje" />
+                <label class="casilla"><input type="checkbox" name="sinFecha" /><span>Todavía no tengo fecha</span></label>
+              </div>
+              <div class="cuantos">
+                {[['adultos', 'Adultos', 1], ['ninos', 'Niños', 0]].map(([id, t, min]) => (
+                  <div class="contador">
+                    <label for={String(id)}>{t}</label>
+                    <button type="button" data-cambia={id} data-suma="-1" aria-label={`Quitar: ${t}`}>−</button>
+                    <input id={String(id)} name={String(id)} type="number" inputmode="numeric" min={min} max="99" value={id === 'adultos' ? 2 : 0} />
+                    <button type="button" data-cambia={id} data-suma="1" aria-label={`Agregar: ${t}`}>+</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+          <fieldset data-paso hidden>
+            <legend class="t-medio" tabindex="-1">¿A quién le respondemos?</legend>
+            <p class="ayuda">Tus datos no se guardan en este sitio.</p>
+            <Datos />
+            <div class="campo comentario"><label for="comentario">Algo que debamos saber (opcional)</label><textarea id="comentario" name="comentario" maxlength="600" placeholder="Celebración, alimentación, movilidad, presupuesto…"></textarea></div>
+          </fieldset>
+          <p class="error" data-aviso role="alert"></p>
+          <div class="mandos">
+            <button class="btn btn-linea" type="button" data-atras>Volver</button>
+            <button class="btn btn-lleno" type="submit" data-sigue>Continuar</button>
+          </div>
+        </form>
+        <aside class="tuviaje" aria-label="Resumen de tu reserva" data-resumen>
+          <h2 class="t-chico">Tu reserva</h2>
+          <dl>
+            <div><dt>Experiencia</dt><dd data-r="experiencia"></dd></div>
+            <div><dt>Fecha</dt><dd data-r="fecha"></dd></div>
+            <div><dt>Personas</dt><dd data-r="personas"></dd></div>
+          </dl>
+          <p>El valor se cotiza según fecha, personas y servicios. Aquí no se realiza ningún pago.</p>
+          <a href={u('/contacto/')}>Prefiero conversarlo primero</a>
+        </aside>
+      </div>
+      <Envio titulo="Tu solicitud está lista"><button class="btn btn-linea" type="button" data-editar>Cambiar algo</button></Envio>
+    </div>
+  </div>
+</Base>
+<style is:global>
+.p-reservar {
+  .cuerpo { padding-block: clamp(36px, 4.5vw, 64px) var(--aire); }
+  .avance { border-bottom: 1px solid var(--linea); margin-bottom: clamp(28px, 3.5vw, 48px); }
+  .avance ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .avance button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; text-align: left; font: 500 1.0625rem/1.2 var(--interfaz); color: var(--suave); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .avance i { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; }
+  .avance button:disabled { cursor: default; }
+  .avance button:not(:disabled):hover { color: var(--negro); }
+  .avance button[data-hecho] i { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
+  .avance button[aria-current] { color: var(--negro); font-weight: 700; border-color: var(--naranjo); }
+  .avance button[aria-current] i { background: var(--naranjo); border-color: var(--naranjo); color: var(--negro); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px clamp(40px, 6vw, 96px); align-items: start; }
+  legend { padding: 0; } legend:focus { outline: none; }
+  .ayuda { margin: 10px 0 20px; color: var(--suave); }
+  .laminas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+  .lamina { position: relative; display: block; max-width: 240px; }
+  .lamina input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 2; cursor: pointer; }
+  .lamina .foto { height: 176px; outline: 0 solid var(--naranjo); transition: outline-width 0.15s; }
+  .lamina .grafica { background: var(--arena); display: grid; place-items: end center; }
+  .lamina .grafica svg { max-height: 90%; }
+  .lamina span { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 600 1.0625rem/1.2 var(--interfaz); }
+  .lamina span::before, .casilla span::before { content: ''; flex: none; width: 22px; height: 22px; border: 2px solid var(--negro); background: var(--blanco) center / 16px no-repeat; }
+  .lamina input:checked ~ .foto { outline-width: 4px; }
+  .lamina input:hover ~ span, .casilla:hover span { text-decoration: underline; text-underline-offset: 5px; }
+  input:checked ~ span::before { background-color: var(--naranjo); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='m3 8.500 3.500 3.500L13 4.500'/%3E%3C/svg%3E"); }
+  .lamina input:focus-visible ~ .foto, .casilla input:focus-visible ~ span { outline: 3px solid var(--negro); outline-offset: 4px; }
+  .casilla { position: relative; display: inline-flex; margin-top: 18px; }
+  .casilla input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .casilla span { display: flex; align-items: center; gap: 12px; min-height: 48px; font: 500 1.0625rem/1.3 var(--interfaz); }
+  .cuando { display: grid; grid-template-columns: minmax(0, 420px) minmax(220px, 1fr); gap: 32px clamp(32px, 5vw, 72px); }
+  .contador { display: grid; grid-template-columns: 1fr 48px 64px 48px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--linea); font: 600 1.0625rem/1.2 var(--interfaz); }
+  .contador button { height: 48px; border: 1px solid var(--negro); font-size: 1.4rem; }
+  .contador button:hover { background: var(--arena); }
+  .contador input { height: 48px; width: 100%; border: 1px solid var(--negro); border-inline: 0; text-align: center; border-radius: 0; appearance: textfield; background: var(--blanco); }
+  .contador input::-webkit-inner-spin-button { display: none; }
+  .comentario { margin-top: 24px; } .comentario textarea { min-height: 110px; }
+  form > .error { margin-top: 20px; }
+  .mandos { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--linea); }
+  .mandos [data-atras][data-oculto] { visibility: hidden; }
+  .tuviaje { position: sticky; top: calc(var(--cab) + 24px); background: var(--arena); padding: 28px; border-bottom-right-radius: 40px; }
+  .tuviaje dl { margin: 14px 0 18px; }
+  .tuviaje dl > div { padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--negro) 18%, transparent); }
+  .tuviaje dt { font: 500 1rem/1.4 var(--interfaz); color: var(--suave); }
+  .tuviaje dd { margin: 0; font: 600 1.0625rem/1.4 var(--interfaz); }
+  .tuviaje p { font-size: 1rem; line-height: 1.55; }
+  .tuviaje a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font: 600 1rem/1.3 var(--interfaz); text-underline-offset: 5px; }
+  @media (max-width: 1100px) { .rejilla { grid-template-columns: minmax(0, 1fr); } .tuviaje { position: static; } }
+  @media (max-width: 700px) {
+    .avance span { display: none; }
+    .avance button[aria-current] span { display: block; }
+    .avance ol { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+    .laminas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .lamina .foto { height: 130px; }
+    .cuando { grid-template-columns: minmax(0, 1fr); }
+    .mandos { position: sticky; bottom: 0; z-index: 5; background: var(--blanco); margin-inline: calc(var(--gut) * -1); padding: 12px var(--gut); }
+  }
+}
+</style>

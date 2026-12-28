@@ -1,0 +1,38 @@
+---
+/** Resumen final con los canales de envío. Lo rellena `scripts/envio.ts`. */
+import { contacto } from '../data/sitio';
+interface Props { titulo: string }
+const { titulo } = Astro.props;
+const faltan = !contacto.whatsapp || !contacto.correo;
+---
+<section class="c-envio" data-envio hidden aria-labelledby="en-t">
+  <h2 id="en-t" class="t-grande" tabindex="-1">{titulo}</h2>
+  <p class="entrada">Revísala y envíala por el medio que prefieras. MC Group te responde para confirmar disponibilidad y valor.</p>
+  <dl></dl>
+  <div class="envio-canales">
+    <a class="btn btn-lleno" data-whatsapp target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+    <a class="btn btn-borde" data-correo>Enviar por correo</a>
+  </div>
+  <div class="envio-extra">
+    <button class="btn btn-linea" type="button" data-ics>Guardar en mi calendario</button>
+    <button class="btn btn-linea" type="button" data-copiar>Copiar solicitud</button>
+    <slot />
+  </div>
+  <p class="envio-estado" role="status" data-estado></p>
+  {faltan && <p class="aviso">Versión demo: falta conectar el WhatsApp o el correo de MC Group. Por ahora tú eliges a quién enviarle la solicitud.</p>}
+</section>
+<style is:global>
+.c-envio {
+  max-width: 760px;
+  h2:focus { outline: none; }
+  .entrada { margin-top: 14px; }
+  dl { margin: 28px 0; border-bottom: 1px solid var(--linea); }
+  dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 20px; padding: 13px 0; border-top: 1px solid var(--linea); }
+  dt { font: 600 1.0625rem/1.5 var(--interfaz); }
+  dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+  .envio-canales { display: flex; flex-wrap: wrap; gap: 14px; }
+  .envio-extra { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 12px; }
+  .envio-estado { font: 600 1rem/1.5 var(--interfaz); min-height: 1.5em; margin: 14px 0; }
+  @media (max-width: 560px) { dl > div { grid-template-columns: 1fr; } .envio-canales .btn { width: 100%; justify-content: center; } }
+}
+</style>

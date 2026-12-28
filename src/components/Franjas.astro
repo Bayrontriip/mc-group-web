@@ -1,0 +1,53 @@
+---
+/** Caminata por el casco histórico: franjas que se abren una a una. */
+import Foto from './Foto.astro';
+import torre from '../assets/hd/casco-historico.jpg';
+const pasos = [
+  { t: 'Levantar la vista', x: 'Las mejores historias de una fachada suelen estar sobre el segundo piso.' },
+  { t: 'Caminar lento', x: 'A paso de peatón aparecen puertas, patios y oficios que un auto no deja ver.' },
+  { t: 'Preguntar', x: 'Alguien que conoce el lugar convierte un edificio en una conversación.' },
+  { t: 'Sentarse', x: 'Una plaza se entiende mejor desde un banco.' },
+  { t: 'Seguir', x: 'Siempre queda una calle para la próxima vez.' },
+];
+---
+<section class="c-franjas" data-pestanas aria-labelledby="fr-t">
+  <h2 id="fr-t" class="t-medio caja">Cinco maneras de caminar una ciudad</h2>
+  <div class="tiras">
+    <div role="tablist" aria-labelledby="fr-t">
+      {pasos.map((p, i) => <button role="tab" type="button" id={`fr-b${i}`} aria-controls={`fr-p${i}`}><span>{p.t}</span></button>)}
+    </div>
+    <div class="paneles">
+      <Foto src={torre} alt="Fachada y torres de una catedral vistas desde un arco" sizes="260px" />
+      {pasos.map((p, i) => <div data-panel data-on={i === 0 ? '' : undefined} id={`fr-p${i}`}><h3 class="t-grande">{p.t}</h3><p class="entrada">{p.x}</p></div>)}
+    </div>
+  </div>
+</section>
+<style is:global>
+.c-franjas {
+  padding-block: clamp(24px, 4vw, 60px);
+  .tiras { display: flex; margin-top: 40px; min-height: 560px; border-block: 1px solid var(--tinta); }
+  [role='tablist'] { flex: none; }
+  [role='tab'] { width: clamp(64px, 7vw, 112px); border-right: 1px solid var(--tinta); display: grid; place-items: end center; padding: 24px 0; transition: width 0.5s var(--sale), background-color 0.2s; }
+  [role='tab'] span { writing-mode: vertical-rl; rotate: 180deg; font: 600 1.15rem/1 var(--interfaz); }
+  [role='tab']:hover { background: var(--arena); }
+  [role='tab'][aria-selected='true'] { background: var(--naranjo); width: clamp(76px, 10vw, 170px); }
+  [role='tab']:focus-visible { outline-offset: -6px; outline-color: var(--negro); }
+  .paneles { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 32px clamp(32px, 5vw, 90px); padding: 32px clamp(24px, 5vw, 90px); }
+  .foto { width: 260px; height: 520px; flex: none; }
+  .foto img { object-position: calc(50% + var(--activo, 0) * 4%) 50%; scale: calc(1 + var(--activo, 0) * 0.0); }
+  [data-panel] { flex: 1 1 300px; }
+  [data-panel][data-on] { animation: aparece 0.45s var(--sale); }
+  [data-panel] p { margin-top: 20px; }
+  @media (max-width: 760px) {
+    .tiras { flex-direction: column; }
+    [role='tablist'] { flex-direction: column; }
+    [role='tab'], [role='tab'][aria-selected='true'] { width: 100%; min-height: 52px; padding: 12px var(--gut); place-items: center start; border-right: 0; border-bottom: 1px solid var(--tinta); }
+    [role='tab'] span { writing-mode: horizontal-tb; rotate: none; }
+    .paneles { flex-wrap: nowrap; align-items: flex-start; padding: 32px var(--gut); gap: 22px; }
+    .foto { width: 118px; height: 320px; }
+    [data-panel] { flex: 1 1 0; min-width: 0; }
+    [data-panel] h3 { font-size: 1.7rem; }
+  }
+}
+@keyframes aparece { from { opacity: 0; transform: translateY(18px); } }
+</style>

@@ -1,0 +1,27 @@
+---
+/** Elegir lo que importa para descansar enciende las ventanas del hotel. */
+import HotelTrazo from './HotelTrazo.astro';
+const opciones = ['Silencio', 'Buena ubicación', 'Desayuno sin apuro', 'Una vista', 'Espacio para trabajar', 'Trato cercano'];
+---
+<section class="c-descanso arena" data-modulo="descanso">
+  <div class="caja rejilla">
+    <form>
+      <fieldset class="grupo">
+        <legend class="t-medio">¿Qué necesitas para descansar de verdad?</legend>
+        <div class="opciones">{opciones.map((o, i) => <label class="opcion"><input type="checkbox" value={o} data-luz-de={i} /><span>{o}</span></label>)}</div>
+      </fieldset>
+      <p data-estado role="status">Elige lo que te importa y enciende las ventanas.</p>
+    </form>
+    <HotelTrazo />
+  </div>
+</section>
+<style is:global>
+.c-descanso {
+  padding-block: var(--aire);
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 48px clamp(40px, 8vw, 140px); }
+  legend.t-medio { font: 400 clamp(1.6rem, 2.9vw, 2.7rem)/1.1 var(--titulo); margin-bottom: 28px; max-width: 16ch; }
+  form p { margin-top: 28px; font-size: 1.15rem; min-height: 5em; }
+  svg.c-hotel { width: 100%; max-height: 560px; }
+  @media (max-width: 860px) { .rejilla { grid-template-columns: 1fr; } }
+}
+</style>

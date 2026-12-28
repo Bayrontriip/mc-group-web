@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import volcan from '../assets/hd/volcan-atardecer.jpg';
+import Icono from '../components/Icono.astro';
+import Cierre from '../components/Cierre.astro';
+import Boton from '../components/Boton.astro';
+const lista = (await getCollection('categorias')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base tono="oscuro" clase="p-categorias" titulo="Categorías de servicio" descripcion="Estándar, Superior, Deluxe, ECO, Eventos y Founders: las seis categorías de servicio de MC Group Chile.">
+  <Portada tono="oscuro" titulo="Seis categorías, un mismo cuidado" migas={[{ texto: 'Categorías' }]} foto={volcan} alt="Volcán nevado bajo nubes encendidas por el atardecer" pos="50% 26%" />
+  <section class="explorador" data-pestanas data-hash aria-label="Categorías de servicio">
+    <div class="caja">
+      <div class="rejilla">
+        <div role="tablist" aria-label="Categorías de servicio" aria-orientation="vertical">
+          {lista.map((c) => <button type="button" role="tab" id={`b-${c.id}`} aria-controls={c.id}>{c.data.nombre}</button>)}
+        </div>
+        <div class="vitrina">
+          {lista.map((c, i) => (
+            <article data-panel data-on={i === 0 ? '' : undefined} id={c.id}>
+              <Icono nombre={c.data.icono} />
+              <h2 class="t-chico">{c.data.nombre}</h2>
+              {c.data.estado === 'confirmado' && c.data.descripcion ? <p>{c.data.descripcion}</p> : <p class="pendiente">Descripción en preparación junto a MC Group</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="nota">
+    <div class="caja"><p class="t-medio">Todavía no publicamos diferencias entre categorías. Preferimos explicarlas bien a adelantarlas a medias.</p></div>
+  </section>
+  <Cierre titulo="No necesitas elegir una categoría para empezar" texto="Cuéntanos qué buscas. La categoría se define después.">
+    <Boton href="/contacto/" tipo="linea">Hacer una consulta</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-categorias {
+  .explorador { position: relative; padding: var(--aire) 0 40px; }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 90px); align-items: center; margin-top: clamp(16px, 2.5vw, 40px); }
+  [role='tablist'] { flex-direction: column; align-items: flex-start; }
+  [role='tab'] { text-align: left; font: 700 clamp(2.1rem, 6vw, 5.6rem)/1.08 var(--titulo); letter-spacing: -0.045em; transition: color 0.25s, translate 0.45s var(--sale); }
+  [role='tab']:hover { text-decoration: underline; }
+  [role='tab'][aria-selected='true'] { text-decoration: underline; text-decoration-color: var(--naranjo); text-decoration-thickness: 6px; text-underline-offset: 12px; }
+  .vitrina article { display: grid; justify-items: center; text-align: center; gap: 14px; }
+  .vitrina .icono { width: min(100%, 380px); height: auto; color: var(--naranjo); stroke-width: 0.35; stroke-dasharray: 1.1 0.9; }
+  .vitrina article[data-on] .icono { animation: revela 0.9s var(--sale); }
+  .nota { padding-block: 24px var(--aire); }
+  .nota .caja { display: flex; justify-content: flex-start; }
+  .nota p { font-family: var(--titulo); font-weight: 400; line-height: 1.25; max-width: 44ch; }
+  @media (max-width: 860px) {
+    .rejilla { grid-template-columns: 1fr; }
+    .vitrina { order: -1; }
+    .vitrina .icono { width: 190px; }
+    [role='tab'] { font-size: 2.7rem; }
+  }
+}
+@keyframes revela { from { clip-path: inset(100% 0 0 0); transform: translateY(24px); } to { clip-path: inset(0); } }
+</style>

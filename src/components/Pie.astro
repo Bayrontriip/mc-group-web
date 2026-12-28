@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import logo from '../assets/logo-negativo.png';
+import { canales, menu, menuSecundario, u } from '../data/sitio';
+const experiencias = (await getCollection('experiencias')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<footer class="pie" id="mapa">
+  <div class="pie-marca">
+    <Image src={logo} alt="MC Group Chile" width={260} densities={[1, 2]} />
+    <p>Operador turístico boutique y receptivo en Chile.</p>
+  </div>
+  <nav class="pie-mapa" aria-label="Mapa del sitio">
+    <div>
+      <h2>Recorrer</h2>
+      <ul>
+        <li><a href={u('/')}>Inicio</a></li>
+        {[...menu.slice(0, -1), ...menuSecundario].map((m) => <li><a href={u(m.ruta)}>{m.texto}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Experiencias</h2>
+      <ul>{experiencias.map((e) => <li><a href={u(`/experiencias/${e.id}/`)}>{e.data.titulo}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Conversemos</h2>
+      <ul>
+        <li><a href={u('/reservar/')}>Reservar</a></li>
+        <li><a href={u('/contacto/')}>Contacto</a></li>
+        {canales.filter((c) => c.enlace).map((c) => <li><a href={c.enlace}>{c.texto}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+  <p class="pie-final"><span>© 2026 MC Group Chile</span> <a href={u('/sobre-esta-demo/')}>Sobre esta demo</a></p>
+</footer>

@@ -1,0 +1,30 @@
+---
+/** Escena final de cada página: el avión cruza la Vía Láctea y aterriza junto al botón. */
+import Boton from './Boton.astro';
+import Foto from './Foto.astro';
+import RutaFranja from './RutaFranja.astro';
+import grupo from '../assets/hd/estrellas-grupo.jpg';
+interface Props { titulo: string; texto?: string; href?: string; boton?: string }
+const { titulo, texto, href = '/reservar/', boton = 'Reservar' } = Astro.props;
+---
+<section class="cierre oscuro" data-tono="oscuro">
+  <Foto src={grupo} alt="Tres personas abrazadas bajo la Vía Láctea" sizes="100vw" pos="58% 60%" paralaje />
+  <RutaFranja forma="cordillera" />
+  <div class="caja">
+    <h2 class="t-enorme" data-rev>{titulo}</h2>
+    {texto && <p class="entrada" data-rev>{texto}</p>}
+    <div class="acciones" data-aterriza><Boton href={href}>{boton}</Boton><slot /></div>
+  </div>
+</section>
+<style is:global>
+.cierre {
+  position: relative; min-height: min(100svh, 940px); display: flex; flex-direction: column; justify-content: space-between; padding: 72px 0 clamp(56px, 7vw, 104px); overflow: hidden;
+  > .foto { position: absolute; inset: 0; background: #000; }
+  > .foto picture { position: absolute; inset: 0; }
+  > .foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #000 4%, transparent 46%), linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.5) 46%, transparent 70%), linear-gradient(180deg, #000, transparent 22%); }
+  .caja { position: relative; z-index: 2; }
+  h2 { max-width: 11ch; }
+  .entrada { margin-top: 22px; }
+  @media (max-width: 900px) { > .foto { bottom: 34%; } > .foto::after { background: linear-gradient(0deg, #000 2%, rgb(0 0 0 / 0.25) 50%, transparent 70%); } .caja { padding-top: 36svh; } }
+}
+</style>

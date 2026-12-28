@@ -1,0 +1,11 @@
+---
+import { u } from '../data/sitio';
+interface Props { pasos: { texto: string; ruta?: string }[] }
+const { pasos } = Astro.props;
+---
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+    <li><a href={u('/')}>Inicio</a></li>
+    {pasos.map((p) => <li>{p.ruta ? <a href={u(p.ruta)}>{p.texto}</a> : <span aria-current="page">{p.texto}</span>}</li>)}
+  </ol>
+</nav>

@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Portada from '../../components/Portada.astro';
+import muelle from '../../assets/hd/muelle.jpg';
+import Base from '../../layouts/Base.astro';
+import Filtros from '../../components/Filtros.astro';
+import Foto from '../../components/Foto.astro';
+import HotelTrazo from '../../components/HotelTrazo.astro';
+import Cierre from '../../components/Cierre.astro';
+import Boton from '../../components/Boton.astro';
+import { u } from '../../data/sitio';
+const lista = (await getCollection('experiencias')).sort((a, b) => a.data.orden - b.data.orden);
+const grupos = [{ id: 'naturaleza', texto: 'Naturaleza' }, { id: 'cultura', texto: 'Cultura' }, { id: 'gastronomia', texto: 'Gastronomía' }, { id: 'hoteleria', texto: 'Hotelería' }];
+---
+<Base tono="oscuro" clase="p-experiencias" titulo="Experiencias" descripcion="Seis inspiraciones para vivir Chile a tu manera: cielos, viñedos, desierto, ciudad, hoteles y mesa.">
+  <Portada tono="oscuro" titulo="¿Qué quieres vivir?" texto="Seis puntos de partida. Elige uno para conocerlo y proponer tu fecha." migas={[{ texto: 'Experiencias' }]} foto={muelle} alt="Persona con los brazos abiertos sentada en un muelle antiguo frente al agua" pos="0% 70%" />
+  <section class="zona" data-modulo="filtros">
+    <div class="caja">
+      <Filtros grupos={grupos} nombre="Filtrar experiencias" />
+      <ul class="mosaico" role="list">
+        {lista.map((e) => (
+          <li data-rev data-grupos={e.data.grupos.join(' ')}>
+            <a href={u(`/experiencias/${e.id}/`)}>
+              {e.data.foto
+                ? <Foto src={e.data.foto} alt={e.data.alt ?? ''} pos={e.data.foto.width / e.data.foto.height < 0.4 ? '50% 62%' : undefined} sizes="(max-width: 760px) 90vw, 34vw" />
+                : <div class="foto grafica"><HotelTrazo /><span class="nota-foto">Fotografía pendiente</span></div>}
+              <h2 class="t-medio">{e.data.titulo}</h2>
+              <p>{e.data.resumen}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Cierre titulo="¿Más de una te llama?" texto="Puedes combinar varias en una misma reserva.">
+    <Boton href="/categorias/" tipo="linea">Ver categorías de servicio</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-experiencias {
+  .zona { padding-block: clamp(48px, 6vw, 88px) var(--aire); }
+  .mosaico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 2.4vw, 36px); margin-top: 32px; }
+  .mosaico a { display: block; text-decoration: none; }
+  .mosaico .foto { height: clamp(340px, 36vw, 540px); transition: border-radius 0.5s var(--sale); }
+  .mosaico .foto img { transition: transform 0.7s var(--sale); }
+  .mosaico a:hover .foto img { transform: scale(1.06); }
+  .mosaico a:hover .foto { border-bottom-right-radius: var(--curva); }
+  .mosaico .grafica { background: var(--durazno); display: grid; place-items: end center; }
+  .grafica svg { max-height: 88%; }
+  h2 { margin-top: 18px; }
+  .mosaico a:hover h2 { text-decoration: underline; text-decoration-color: var(--naranjo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .mosaico p { color: var(--suave); margin-top: 6px; max-width: 34ch; }
+  @media (max-width: 960px) { .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .mosaico { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+}
+</style>

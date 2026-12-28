@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import Icono from '../components/Icono.astro';
+import Foto from '../components/Foto.astro';
+import RutaFranja from '../components/RutaFranja.astro';
+import BarraReserva from '../components/BarraReserva.astro';
+import Cierre from '../components/Cierre.astro';
+import { marca, u } from '../data/sitio';
+import torres from '../assets/hd/torres-recorte.webp';
+import mesa from '../assets/hd/mesa.jpg';
+const lista = (await getCollection('experiencias')).sort((a, b) => a.data.orden - b.data.orden);
+const empresas = (await getCollection('empresas')).sort((a, b) => a.data.orden - b.data.orden);
+const principales = ['noches-de-estrellas', 'vinedos', 'mesa-y-encuentro'].map((id) => lista.find((e) => e.id === id)!);
+const pasos = [
+  { t: 'Elige', x: 'Una experiencia, una fecha y cuántas personas viajan. Si no estás seguro, te ayudamos.' },
+  { t: 'Envía', x: 'Tu solicitud sale escrita desde tu WhatsApp o tu correo. No pagas nada en este sitio.' },
+  { t: 'Confirma', x: 'MC Group revisa la disponibilidad, te cotiza y acuerdan los detalles antes de viajar.' },
+];
+---
+<Base clase="p-inicio" tono="naranjo" titulo={marca.nombre} descripcion={marca.descripcion}>
+  <section class="hero naranjo" data-tono="naranjo" data-amanecer>
+    <p class="palabra" aria-hidden="true"><span data-palabra>Chile</span></p>
+    <div class="montes" data-montes>
+      <Picture src={torres} alt="Torres de granito iluminadas por el amanecer" formats={['avif', 'webp']} fallbackFormat="png" widths={[700, 1000, 1424, 2000, 2848]} sizes="(max-width: 900px) 140vw, 100vw" quality={60} loading="eager" fetchpriority="high" />
+    </div>
+    <RutaFranja forma="vuelo" class="hero-ruta" />
+    <div class="hero-texto" data-tono="oscuro">
+      <h1 class="t-enorme">{marca.lema}</h1>
+      <p class="entrada">Viajes y experiencias a medida en Chile, para personas y empresas.</p>
+      <BarraReserva />
+    </div>
+  </section>
+
+  <section class="vivir oscuro" data-tono="oscuro" aria-labelledby="exp-t">
+    <div class="caja cab">
+      <h2 id="exp-t" class="t-enorme" data-rev>Siente Chile de cerca</h2>
+      <Boton href="/experiencias/" tipo="linea">Ver las seis experiencias</Boton>
+    </div>
+    <ul class="paneles" role="list">
+      {principales.map((e) => (
+        <li><a href={u(`/experiencias/${e.id}/`)}>
+          <Foto src={e.data.foto!} alt={e.data.alt ?? ''} sizes="(max-width: 900px) 100vw, 50vw" />
+          <div><h3 class="t-grande">{e.data.titulo}</h3><p>{e.data.resumen}</p></div>
+          <span class="ir"><Icono nombre="flecha" /></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="como naranjo" data-tono="naranjo" aria-labelledby="como-t">
+    <div class="caja"><h2 id="como-t" class="t-enorme" data-rev>Reservar es así de simple</h2></div>
+    <RutaFranja forma="cordillera" />
+    <ol class="caja">{pasos.map((p, i) => <li data-rev><i aria-hidden="true">{i + 1}</i><h3 class="t-grande">{p.t}</h3><p>{p.x}</p></li>)}</ol>
+  </section>
+
+  <section class="probar caja">
+    <Foto src={mesa} alt="Una persona sirve un plato en la mesa mientras otra observa" sizes="(max-width: 900px) 90vw, 44vw" paralaje />
+    <div>
+      <h2 class="t-chico">Probar antes de recomendar</h2>
+      <blockquote><p class="t-grande" data-rev>«En la mayoría de los casos, los consumo yo para luego ofrecerlos».</p><footer>Claudia Meza, fundadora</footer></blockquote>
+      <Boton href="/nosotros/" tipo="linea">Conoce a MC Group</Boton>
+    </div>
+  </section>
+
+  <section class="empresas durazno" data-tono="durazno" aria-labelledby="emp-t">
+    <div class="caja">
+      <h2 id="emp-t" class="t-enorme" data-rev>Tu empresa también viaja</h2>
+      <ul role="list">{empresas.map((e) => <li><a href={u(`/empresas/#${e.id}`)}><span class="t-grande">{e.data.titulo}</span><span class="idea">{e.data.idea}</span><Icono nombre="flecha" /></a></li>)}</ul>
+    </div>
+  </section>
+
+  <Cierre titulo="Atrévete a vivirla" texto="Toda gran experiencia comienza con una decisión.">
+    <Boton href="/contacto/" tipo="linea">Prefiero conversarlo primero</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-inicio {
+  .hero { position: relative; overflow: hidden; min-height: max(100svh, 720px); display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, var(--naranjo), var(--salmon) 34%, var(--durazno) 66%); }
+  .palabra { position: absolute; inset: calc(var(--cab) - 1.5vw) 0 auto; max-width: none; text-align: center; font: 800 min(34vw, 58svh)/0.86 var(--titulo); letter-spacing: -0.055em; color: var(--blanco); animation: asoma 1.5s var(--sale) both; }
+  .palabra span { display: block; }
+  .montes { position: absolute; left: 0; right: 0; top: min(27vw, 46svh); transform-origin: 58% 30%; }
+  .montes picture, .montes img { width: 100%; height: auto; }
+  .montes picture { animation: sube-montes 1.5s var(--sale) both; }
+  .montes::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 12%, rgb(0 0 0 / 0.72) 30%, #000 46%); }
+  .hero-ruta { position: absolute; left: 0; right: 0; top: var(--cab); height: 34%; z-index: 2; }
+  .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 430px; z-index: 1; background: linear-gradient(0deg, #000 14%, rgb(0 0 0 / 0.72) 46%, rgb(0 0 0 / 0.42) 78%, transparent); }
+  .hero-texto { --ruta: var(--naranjo); position: relative; z-index: 3; color: var(--blanco); padding: 80px var(--gut) 32px; }
+  .hero h1 { max-width: none; font-size: clamp(2.7rem, 5.3vw, 5.2rem); text-wrap: balance; }
+  .hero .entrada { color: var(--blanco); margin: 14px 0 24px; max-width: none; }
+
+  .vivir { padding-top: var(--aire); }
+  .cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding-bottom: clamp(32px, 4vw, 64px); }
+  .cab h2 { max-width: 10ch; }
+  .paneles { display: flex; height: min(88svh, 800px); }
+  .paneles li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s var(--sale); }
+  .paneles li:first-child { flex-grow: 1.5; }
+  .paneles:hover li, .paneles:focus-within li { flex-grow: 1; }
+  .paneles li:hover, .paneles li:focus-within { flex-grow: 2; }
+  .paneles a { position: relative; display: flex; align-items: flex-end; height: 100%; overflow: hidden; text-decoration: none; }
+  .paneles a:focus-visible { outline-offset: -6px; }
+  .paneles .foto { position: absolute; inset: 0; }
+  .paneles img { transition: scale 0.9s var(--sale); }
+  .paneles a:hover img { scale: 1.06; }
+  .paneles a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.5) 30%, transparent 58%); }
+  .paneles a > div { position: relative; z-index: 1; padding: 0 28px 44px clamp(28px, 4vw, 64px); }
+  .paneles p { margin-top: 10px; max-width: 28ch; min-height: 3.3em; }
+  .ir { position: absolute; z-index: 1; top: 0; right: 0; display: grid; place-items: center; width: 84px; height: 84px; background: var(--naranjo); color: var(--negro); border-bottom-left-radius: 40px; translate: 100% -100%; transition: translate 0.45s var(--sale); }
+  .paneles a:hover .ir, .paneles a:focus-visible .ir { translate: 0 0; }
+  .ir .icono { width: 34px; height: 34px; }
+
+  .como { padding-block: var(--aire); }
+  .como h2 { max-width: 12ch; }
+  .como .ruta-franja { height: clamp(140px, 19vw, 290px); }
+  .como ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); padding-top: 24px; }
+  .como i { display: block; font: 800 clamp(5rem, 11vw, 10rem)/0.8 var(--titulo); letter-spacing: -0.06em; color: var(--blanco); margin-bottom: 22px; }
+  .como li p { margin-top: 10px; max-width: 34ch; }
+
+  .probar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(36px, 7vw, 120px); align-items: center; padding-block: var(--aire); }
+  .probar .foto { aspect-ratio: 0.88; max-width: 720px; border-bottom-right-radius: var(--curva); }
+  .probar blockquote { margin: 18px 0 32px; }
+  .probar blockquote p { font-weight: 700; line-height: 1.08; }
+  .probar footer { margin-top: 20px; font: 500 1.0625rem/1.4 var(--interfaz); color: var(--suave); }
+
+  .empresas { padding-block: var(--aire); }
+  .empresas h2 { max-width: 11ch; margin-bottom: clamp(32px, 4vw, 64px); }
+  .empresas li { border-top: 2px solid var(--negro); } .empresas li:last-child { border-bottom: 2px solid var(--negro); }
+  .empresas li a { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) 40px; gap: 6px 32px; align-items: center; min-height: clamp(84px, 9vw, 124px); padding: 14px 0; text-decoration: none; background: linear-gradient(var(--negro), var(--negro)) 0 100% / 100% 0 no-repeat; transition: background-size 0.4s var(--sale), color 0.25s, padding 0.4s var(--sale); }
+  .empresas li a:hover, .empresas li a:focus-visible { background-size: 100% 100%; color: var(--blanco); padding-inline: 28px; }
+  .empresas .t-grande { font-family: var(--titulo); font-weight: 700; line-height: 1.05; }
+  .empresas .idea { font-size: 1.125rem; }
+  .empresas .icono { width: 36px; height: 36px; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding-top: 58svh; }
+    .palabra { inset: calc(var(--cab) + 20px) 0 auto; font-size: 37vw; }
+    .montes { left: -62%; right: -38%; top: calc(var(--cab) + 17vw); }
+    .montes::after { background: linear-gradient(180deg, transparent 28%, rgb(0 0 0 / 0.7) 48%, #000 62%); }
+    .hero::after { content: ''; position: absolute; inset: 74svh 0 0; height: auto; background: #000; z-index: 1; }
+    .hero-ruta { height: 150px; }
+    .paneles { flex-direction: column; height: auto; }
+    .paneles li, .paneles li:first-child, .paneles li:hover { flex: none; height: 68svh; }
+    .como ol, .probar { grid-template-columns: minmax(0, 1fr); }
+    .como i { margin-bottom: 12px; }
+    .empresas li a { grid-template-columns: minmax(0, 1fr) 32px; } .empresas .idea { grid-row: 2; } .empresas .icono { grid-row: 1 / 3; grid-column: 2; }
+  }
+}
+@keyframes asoma { from { translate: 0 45%; } }
+@keyframes sube-montes { from { translate: 0 14%; } }
+</style>

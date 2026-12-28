@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import RutaFranja from '../components/RutaFranja.astro';
+import Foto from '../components/Foto.astro';
+import Boton from '../components/Boton.astro';
+import HotelTrazo from '../components/HotelTrazo.astro';
+import Cierre from '../components/Cierre.astro';
+import encuentro from '../assets/hd/encuentro-sin-logo.jpg';
+const lista = (await getCollection('empresas')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base tono="oscuro" clase="p-empresas" titulo="Soluciones para empresas" descripcion="Hoteles, incentivos, eventos, programas corporativos y viajes empresariales con un aliado cercano y transparente.">
+  <Portada tono="oscuro" titulo="Un aliado para tu organización" texto="Diseñamos turismo corporativo que cuida a las personas, ordena la gestión y fortalece los vínculos del equipo." migas={[{ texto: 'Empresas' }]} foto={encuentro} alt="Dos personas sonríen con una copa en la mano durante un encuentro" pos="50% 62%">
+    <div class="acciones"><Boton href="/contacto/?motivo=programas-corporativos">Consultar para mi empresa</Boton></div>
+  </Portada>
+  <section class="selector" data-pestanas data-hash aria-labelledby="sel-t">
+    <div class="caja">
+      <h2 id="sel-t" class="t-grande">¿Qué necesita <b>tu empresa?</b></h2>
+      <div class="rejilla">
+        <div role="tablist" aria-labelledby="sel-t" aria-orientation="vertical">
+          {lista.map((e) => <button type="button" role="tab" id={`b-${e.id}`} aria-controls={e.id}>{e.data.titulo}</button>)}
+        </div>
+        <div>
+          {lista.map((e, i) => (
+            <article data-panel data-on={i === 0 ? '' : undefined} id={e.id}>
+              {e.data.foto
+                ? <Foto src={e.data.foto} alt={e.data.alt ?? ''} referencial={e.data.referencial} pos={e.data.pos} sizes="(max-width: 860px) 90vw, 540px" />
+                : <div class="foto grafica"><HotelTrazo /><span class="nota-foto">Fotografía pendiente</span></div>}
+              <div class="detalle">
+                <h3 class="solo-lector">{e.data.titulo}</h3>
+                <p class="t-medio idea">{e.data.idea}</p>
+                <p class="entrada">{e.data.texto}</p>
+                <p class="t-chico">Para empezar, conversaríamos sobre</p>
+                <ul>{e.data.preguntas.map((p) => <li>{p}</li>)}</ul>
+                <Boton href={`/contacto/?motivo=${e.id}`}>Consultar por {e.data.titulo.toLowerCase()}</Boton>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <RutaFranja forma="cordillera" />
+  <section class="razones naranjo" data-tono="naranjo">
+    <div class="caja">
+      <p class="t-enorme" data-rev>Hablas con una persona que conoce tu caso. No con una mesa de ayuda.</p>
+      <dl>
+        <div data-rev><dt class="t-chico">Selección cuidada</dt><dd>En la mayoría de los casos, los servicios se prueban antes de recomendarlos.</dd></div>
+        <div data-rev><dt class="t-chico">Costos claros</dt><dd>El modelo Open Book parte de la transparencia y de condiciones acordadas por contrato.</dd></div>
+        <div data-rev><dt class="t-chico">Experiencia en el rubro</dt><dd>Claudia Meza trabaja en turismo desde 2012, con varios años en el área corporativa.</dd></div>
+      </dl>
+      <Boton href="/como-trabajamos/#open-book" tipo="linea">Entender el modelo Open Book</Boton>
+    </div>
+  </section>
+  <Cierre titulo="Cuéntanos qué quieres que pase con tu equipo" href="/contacto/?motivo=programas-corporativos" boton="Consultar para mi empresa">
+    <Boton href="/categorias/" tipo="linea">Ver categorías de servicio</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-empresas {
+  .selector { padding-block: var(--aire); }
+  .selector .rejilla { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(32px, 5vw, 90px); margin-top: clamp(36px, 5vw, 72px); }
+  .selector [role='tablist'] { flex-direction: column; }
+  .selector [role='tab'] { text-align: left; padding: 20px 0; border-top: 1px solid var(--linea); font: 400 clamp(1.4rem, 2.1vw, 2.05rem)/1.2 var(--titulo); letter-spacing: -0.02em; transition: padding-left 0.35s var(--sale); }
+  .selector [role='tab']:last-child { border-bottom: 1px solid var(--linea); }
+  .selector [role='tab']:hover { padding-left: 12px; }
+  .selector [role='tab'][aria-selected='true'] { font-weight: 600; padding-left: 40px; background: linear-gradient(var(--naranjo), var(--naranjo)) 0 50% / 26px 3px no-repeat; }
+  .selector article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(28px, 3.5vw, 64px); align-items: start; scroll-margin-top: 120px; }
+  .selector article + article { margin-top: 64px; }
+  @media (scripting: enabled) { .selector article + article { margin-top: 0; } }
+  .selector article[data-on] .foto { animation: abre 0.6s var(--sale); }
+  .selector article[data-on] .detalle { animation: sube 0.5s var(--sale); }
+  .selector .foto { height: 484px; max-width: 540px; border-top-right-radius: var(--curva); }
+  .selector #eventos .foto { height: 396px; }
+  .grafica { background: var(--arena); display: grid; place-items: end center; }
+  .grafica svg.c-hotel { max-height: 86%; }
+  .idea { font-family: var(--titulo); font-weight: 400; line-height: 1.14; }
+  .detalle .entrada { margin: 18px 0 26px; }
+  .detalle ul { margin: 10px 0 30px; }
+  .detalle li { padding: 10px 0 10px 26px; background: linear-gradient(var(--naranjo), var(--naranjo)) 0 23px / 14px 2px no-repeat; }
+  .razones { position: relative; padding-block: var(--aire); }
+  .razones p.t-enorme { font-family: var(--titulo); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; max-width: 14ch; }
+  .razones dl { display: grid; gap: 0; margin: clamp(40px, 6vw, 90px) 0 40px auto; max-width: 860px; }
+  .razones dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 32px; padding: 26px 0; border-top: 1px solid var(--negro); }
+  .razones dd { margin: 0; }
+  @media (max-width: 1100px) { .selector article { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .selector .rejilla, .razones dl > div { grid-template-columns: minmax(0, 1fr); }
+    .selector [role='tab'] { padding: 14px 0; font-size: 1.25rem; }
+    .selector .foto { height: 340px; width: 100%; }
+  }
+}
+@keyframes abre { from { clip-path: inset(0 0 100% 0); } }
+@keyframes sube { from { opacity: 0; transform: translateY(20px); } }
+</style>

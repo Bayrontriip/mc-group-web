@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import Boton from '../components/Boton.astro';
+import Calendario from '../components/Calendario.astro';
+import Datos from '../components/Datos.astro';
+import Envio from '../components/Envio.astro';
+import { canales } from '../data/sitio';
+const empresas = (await getCollection('empresas')).sort((a, b) => a.data.orden - b.data.orden);
+const activos = canales.filter((c) => c.enlace);
+---
+<Base clase="p-contacto" titulo="Contacto" descripcion="Haz una consulta a MC Group Chile o agenda una conversación, como persona o como empresa.">
+  <Portada corta titulo="Conversemos sobre tu viaje" texto="Haz tu consulta o propón un día para hablar." migas={[{ texto: 'Contacto' }]} />
+  <div class="caja cuerpo">
+    <noscript><p class="aviso">Para preparar tu mensaje necesitas activar JavaScript en tu navegador.</p></noscript>
+    <div class="rejilla">
+      <div data-modulo="contacto" hidden>
+        <form novalidate data-form>
+          <div class="campo"><label for="motivo">¿En qué te ayudamos?</label>
+            <select id="motivo" name="motivo">
+              <option value="consulta">Tengo una consulta</option>
+              <option value="viaje">Quiero planificar un viaje</option>
+              <option value="reserva">Tengo una reserva y necesito ayuda</option>
+              <optgroup label="Para empresas">{empresas.map((e) => <option value={e.id}>{e.data.titulo}</option>)}</optgroup>
+            </select>
+          </div>
+          <div class="campo"><label for="mensaje">Cuéntanos un poco más</label><textarea id="mensaje" name="mensaje" maxlength="1200" aria-describedby="e-mensaje"></textarea><p class="error" id="e-mensaje"></p></div>
+          <Datos />
+          <details data-agenda>
+            <summary>Proponer día y horario para conversar (opcional)</summary>
+            <div class="agenda">
+              <Calendario etiqueta="Día para conversar" />
+              <fieldset class="grupo"><legend>Horario que te acomoda</legend><div class="opciones">{['Mañana', 'Mediodía', 'Tarde'].map((h, i) => <label class="opcion"><input type="radio" name="horario" value={h} checked={i === 0} /><span>{h}</span></label>)}</div><p class="ayuda" data-propuesta role="status">Elige un día en el calendario.</p></fieldset>
+            </div>
+          </details>
+          <button class="btn btn-lleno" type="submit">Revisar mensaje</button>
+        </form>
+        <Envio titulo="Tu mensaje está listo"><button class="btn btn-linea" type="button" data-editar>Cambiar algo</button></Envio>
+      </div>
+      <aside>
+        <h2 class="t-chico">¿Ya sabes qué quieres vivir?</h2>
+        <p>Elige la experiencia, la fecha y las personas en pocos pasos.</p>
+        <Boton href="/reservar/">Reservar</Boton>
+        {activos.length > 0 && <Fragment><h2 class="t-chico canales">Canales directos</h2><ul>{activos.map((c) => <li><a href={c.enlace}>{c.texto}</a></li>)}</ul></Fragment>}
+      </aside>
+    </div>
+  </div>
+</Base>
+<style is:global>
+.p-contacto {
+  .cuerpo { padding-block: clamp(36px, 4.5vw, 64px) var(--aire); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px clamp(40px, 8vw, 128px); align-items: start; }
+  form { display: grid; gap: 24px; max-width: 760px; }
+  form > .btn { justify-self: start; }
+  details { border-block: 1px solid var(--linea); }
+  summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font: 600 1.0625rem/1.3 var(--interfaz); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.6rem; font-weight: 400; }
+  details[open] summary::after { content: '−'; }
+  summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .agenda { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px 40px; padding: 8px 0 28px; }
+  .agenda legend { margin-bottom: 12px; }
+  .ayuda { margin-top: 18px; color: var(--suave); }
+  aside { background: var(--arena); padding: 28px; border-bottom-right-radius: 40px; }
+  aside p { margin: 10px 0 20px; }
+  .canales { margin-top: 32px; }
+  aside li a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 1000px) { .rejilla { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .agenda { grid-template-columns: minmax(0, 1fr); } }
+}
+</style>

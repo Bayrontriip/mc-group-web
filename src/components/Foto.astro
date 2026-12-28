@@ -1,0 +1,17 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata; alt: string; sizes?: string; class?: string; referencial?: boolean;
+  prioridad?: boolean; paralaje?: boolean; nombre?: string | undefined; pos?: string;
+}
+const { src, alt, sizes = '100vw', class: clase, referencial, prioridad, paralaje, nombre, pos } = Astro.props;
+// Nunca se generan tamaños mayores que el original.
+const tope = Math.min(src.width, 2400);
+const anchos = [...[320, 480, 700, 1000, 1500].filter((w) => w < tope), tope];
+---
+<figure class:list={['foto', clase]} data-paralaje={paralaje ? '' : undefined} transition:name={nombre}>
+  <Picture src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={anchos} sizes={sizes} quality={60}
+    loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} decoding="async" style={pos ? `object-position:${pos}` : undefined} />
+  {referencial && <figcaption class="nota-foto">Imagen referencial</figcaption>}
+</figure>

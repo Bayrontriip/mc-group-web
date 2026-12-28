@@ -1,0 +1,16 @@
+---
+interface Props { grupos: { id: string; texto: string }[]; nombre: string }
+const { grupos, nombre } = Astro.props;
+---
+<form class="c-filtros" data-filtros hidden>
+  <fieldset>
+    <legend class="solo-lector">{nombre}</legend>
+    <div class="opciones">
+      {[{ id: 'todo', texto: 'Todo' }, ...grupos].map((g) => <label class="opcion"><input type="radio" name="tipo" value={g.id} checked={g.id === 'todo'} /><span>{g.texto}</span></label>)}
+    </div>
+  </fieldset>
+  <p class="dato" data-cuenta role="status"></p>
+</form>
+<style is:global>
+.c-filtros { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+</style>

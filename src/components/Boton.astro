@@ -1,0 +1,7 @@
+---
+import Icono from './Icono.astro';
+import { u } from '../data/sitio';
+interface Props { href: string; tipo?: 'lleno' | 'linea'; class?: string }
+const { href, tipo = 'lleno', class: clase } = Astro.props;
+---
+<a class:list={['btn', `btn-${tipo}`, clase]} href={u(href)}><span><slot /></span>{tipo === 'linea' && <Icono nombre="flecha" />}</a>

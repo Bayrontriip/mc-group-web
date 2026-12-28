@@ -1,0 +1,92 @@
+/* Sustitutas del mismo ancho: evitan saltos mientras cargan las tipografías. */
+@font-face { font-family: 'Montserrat previa'; font-weight: 400; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 111.0%; ascent-override: 87.4%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Montserrat previa'; font-weight: 500; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 112.7%; ascent-override: 86.1%; descent-override: 22.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Poppins previa'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 112.6%; ascent-override: 93.3%; descent-override: 31.1%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans previa'; src: local('Arial'), local('Roboto'), local('Liberation Sans'); size-adjust: 105.9%; ascent-override: 93.5%; descent-override: 29.3%; line-gap-override: 0%; }
+
+/* Variables de diseño: colores oficiales del brandbook y tintes derivados. */
+:root {
+  --negro: #000;
+  --blanco: #fff;
+  --naranjo: #ee6123;
+  --salmon: #ff751f;
+  --durazno: #ffbd59;
+  --tinta: #000;
+  --suave: color-mix(in srgb, var(--negro) 66%, var(--blanco));
+  --linea: color-mix(in srgb, var(--negro) 14%, var(--blanco));
+  --arena: color-mix(in srgb, var(--durazno) 13%, var(--blanco));
+  --fondo: var(--blanco);
+  --ruta: var(--naranjo);
+
+  --titulo: 'Montserrat Variable', 'Montserrat', 'Montserrat previa', sans-serif;
+  --texto: 'Poppins', 'Poppins previa', sans-serif;
+  --interfaz: 'DM Sans Variable', 'DM Sans', 'DM Sans previa', sans-serif;
+
+  --gut: max(clamp(22px, 5vw, 72px), (100vw - 1360px) / 2);
+  --aire: clamp(72px, 9vw, 140px);
+  --curva: clamp(56px, 8vw, 120px);
+  --sale: cubic-bezier(0.16, 1, 0.3, 1);
+  --cab: 88px;
+}
+@media (max-width: 1080px) { :root { --cab: 72px; } }
+
+.oscuro {
+  --fondo: var(--negro);
+  --tinta: var(--blanco);
+  --suave: color-mix(in srgb, var(--blanco) 78%, var(--negro));
+  --linea: color-mix(in srgb, var(--blanco) 26%, var(--negro));
+  --ruta: var(--naranjo);
+  background: var(--fondo);
+  color: var(--tinta);
+}
+.naranjo, .durazno { --fondo: var(--naranjo); --tinta: var(--negro); --suave: var(--negro); --linea: rgb(0 0 0 / 0.4); --ruta: var(--negro); background: var(--fondo); color: var(--tinta); }
+.durazno { --fondo: var(--durazno); }
+:is(.naranjo, .durazno) :focus-visible { outline-color: var(--negro); }
+.arena { background: var(--arena); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-padding-top: calc(var(--cab) + 16px); -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.65 var(--texto); color: var(--tinta); background: var(--blanco); overflow-x: clip; }
+main { position: relative; display: block; overflow-x: clip; }
+main:focus { outline: none; }
+img, svg, picture { display: block; max-width: 100%; }
+picture, picture img { width: 100%; height: 100%; }
+img { object-fit: cover; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+[hidden] { display: none !important; }
+p { max-width: 68ch; text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+h1 b, h2 b, h3 b { font-weight: inherit; }
+:focus-visible { outline: 3px solid var(--naranjo); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--naranjo); color: var(--negro); }
+
+.t-enorme { font-size: clamp(2.7rem, 7.4vw, 7rem); line-height: 0.96; letter-spacing: -0.045em; }
+.t-grande { font-size: clamp(1.9rem, 3.9vw, 3.6rem); letter-spacing: -0.035em; }
+.t-medio { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+p.t-enorme, p.t-grande, p.t-medio, li.t-medio { font-family: var(--titulo); font-weight: 400; line-height: 1.16; letter-spacing: -0.02em; }
+.t-chico { font-size: clamp(1.15rem, 1.4vw, 1.3rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.entrada { font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.6; color: var(--suave); max-width: 54ch; }
+.suave { color: var(--suave); }
+.acento { color: var(--naranjo); }
+.dato { font-family: var(--interfaz); font-size: 1rem; }
+
+.aviso { background: var(--arena); padding: 16px 20px; max-width: 68ch; }
+.seccion { position: relative; padding-block: var(--aire); }
+.caja { padding-inline: var(--gut); }
+.pila > * + * { margin-top: 1.4rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: clamp(28px, 3.5vw, 48px); }
+
+.saltar { position: fixed; left: 16px; top: -80px; z-index: 100; background: var(--negro); color: var(--blanco); padding: 12px 20px; }
+.saltar:focus { top: 16px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  .cabecera, .pie, .telon, .ruta-avion, .ruta-tramos, .migas, .no-imprimir { display: none !important; }
+}

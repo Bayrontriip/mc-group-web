@@ -1,0 +1,25 @@
+---
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import Cierre from '../components/Cierre.astro';
+const partes = [
+  { t: 'Lo que ya funciona', l: ['La navegación entre las 17 páginas, en teléfono, tablet y computador.', 'La reserva en cuatro pasos y la consulta con propuesta de día: salen desde tu WhatsApp o correo.', 'Los filtros, el visor de la galería y las escenas interactivas.', 'El evento «por confirmar» para tu calendario.'] },
+  { t: 'Lo que es referencial', l: ['Las imágenes señaladas como «Imagen referencial».', 'Las fotografías tomadas del brandbook: sirven para esta presentación y deben reemplazarse por los originales.', 'Los textos de experiencias y empresas, que son una propuesta por revisar.'] },
+  { t: 'Lo que falta confirmar', l: ['WhatsApp, correo, Instagram y dominio oficial. Hasta entonces, tú eliges a quién enviar la solicitud.', 'Qué ofrece cada categoría de servicio.', 'Qué parte del modelo Open Book se puede publicar.', 'Destinos y experiencias disponibles para la venta.', 'Fotografías originales, un retrato de Claudia y la autorización de las personas que aparecen.', 'El logotipo en formato vectorial.'] },
+];
+---
+<Base clase="p-demo" titulo="Sobre esta demo" descripcion="Qué funciona, qué es referencial y qué falta confirmar en la demo del sitio de MC Group Chile.">
+  <Portada corta titulo="Una versión para mirar, probar y corregir" texto="Este sitio es una propuesta de diseño. No cobra ni guarda datos personales. La fecha y la experiencia elegidas se conservan solo en tu navegador, hasta que cierres la pestaña." migas={[{ texto: 'Sobre esta demo' }]} />
+  <section class="caja partes">
+    {partes.map((p) => <div><h2 class="t-medio">{p.t}</h2><ul>{p.l.map((x) => <li>{x}</li>)}</ul></div>)}
+  </section>
+  <Cierre titulo="El mejor lugar para empezar a probar" />
+</Base>
+<style is:global>
+.p-demo {
+  .partes { padding-block: 32px var(--aire); }
+  .partes > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px clamp(32px, 6vw, 110px); padding: clamp(32px, 4vw, 60px) 0; border-top: 1px solid var(--negro); }
+  .partes li { padding: 10px 0 10px 30px; background: linear-gradient(var(--naranjo), var(--naranjo)) 0 24px / 16px 2px no-repeat; }
+  @media (max-width: 760px) { .partes > div { grid-template-columns: 1fr; } }
+}
+</style>

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "estrellas-grupo",
+    "orden": 1,
+    "foto": "../assets/hd/estrellas-grupo.jpg",
+    "alt": "Tres personas abrazadas bajo la Vía Láctea",
+    "pie": "La noche se comparte",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "barricas",
+    "orden": 2,
+    "foto": "../assets/hd/barricas.jpg",
+    "alt": "Hilera de barricas de madera en una bodega",
+    "pie": "Madera y paciencia",
+    "grupos": [
+      "gastronomia"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "cascada",
+    "orden": 3,
+    "foto": "../assets/hd/cascada.jpg",
+    "alt": "Pequeña cascada entre rocas y pastos dorados",
+    "pie": "El agua entre las rocas",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "desierto-florido",
+    "orden": 4,
+    "foto": "../assets/hd/desierto-florido.jpg",
+    "alt": "Flores magenta sobre una llanura florecida",
+    "pie": "Color sobre la arena",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "mesa",
+    "orden": 5,
+    "foto": "../assets/hd/mesa.jpg",
+    "alt": "Una persona sirve un plato en la mesa",
+    "pie": "El plato que llega al centro",
+    "grupos": [
+      "gastronomia",
+      "corporativo"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "muelle",
+    "orden": 6,
+    "foto": "../assets/hd/muelle.jpg",
+    "alt": "Persona sentada en un muelle antiguo frente al agua y montañas nevadas",
+    "pie": "Quedarse mirando",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "casco-historico",
+    "orden": 7,
+    "foto": "../assets/hd/casco-historico.jpg",
+    "alt": "Torres de una catedral vistas desde un arco",
+    "pie": "Levantar la vista",
+    "grupos": [
+      "cultura"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "estrellas-pareja",
+    "orden": 8,
+    "foto": "../assets/hd/estrellas-pareja.jpg",
+    "alt": "Dos personas sentadas miran el cielo estrellado junto a un muro de piedra",
+    "pie": "Hablar bajo las estrellas",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "volcan-atardecer",
+    "orden": 9,
+    "foto": "../assets/hd/volcan-atardecer.jpg",
+    "alt": "Volcán nevado bajo nubes encendidas por el atardecer",
+    "pie": "El último minuto de luz",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "bodega",
+    "orden": 10,
+    "foto": "../assets/hd/bodega.jpg",
+    "alt": "Persona de pie junto a barricas en una bodega",
+    "pie": "Entre barricas",
+    "grupos": [
+      "gastronomia"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "desierto-pareja",
+    "orden": 11,
+    "foto": "../assets/hd/desierto-pareja.jpg",
+    "alt": "Dos personas abrigadas contemplan montañas en el desierto",
+    "pie": "Mirar en la misma dirección",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": true
+  },
+  {
+    "id": "via-lactea",
+    "orden": 12,
+    "foto": "../assets/hd/via-lactea.jpg",
+    "alt": "Vía Láctea sobre árboles en la noche",
+    "pie": "Cielo abierto",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "encuentro-corporativo",
+    "orden": 13,
+    "foto": "../assets/hd/encuentro-sin-logo.jpg",
+    "alt": "Dos personas sonríen con una copa en la mano durante un encuentro",
+    "pie": "Un encuentro de equipo",
+    "grupos": [
+      "corporativo",
+      "gastronomia"
+    ],
+    "pos": "50% 45%",
+    "referencial": false
+  },
+  {
+    "id": "cocina",
+    "orden": 14,
+    "foto": "../assets/hd/cocina.jpg",
+    "alt": "Persona cocina detrás de una barra con platos servidos",
+    "pie": "Quien cocina también cuenta",
+    "grupos": [
+      "gastronomia"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "moais",
+    "orden": 15,
+    "foto": "../assets/hd/moais.jpg",
+    "alt": "Fila de moáis bajo un cielo con nubes",
+    "pie": "Siete figuras y el cielo",
+    "grupos": [
+      "cultura"
+    ],
+    "referencial": true
+  },
+  {
+    "id": "estrellas-senalando",
+    "orden": 16,
+    "foto": "../assets/hd/estrellas-senalando.jpg",
+    "alt": "Persona señala la Vía Láctea en un cielo despejado",
+    "pie": "Ahí, justo ahí",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "vina",
+    "orden": 17,
+    "foto": "../assets/hd/vina.jpg",
+    "alt": "Persona con una copa frente a un valle de viñedos",
+    "pie": "El valle desde la mesa",
+    "grupos": [
+      "gastronomia"
+    ],
+    "referencial": true
+  },
+  {
+    "id": "nieve",
+    "orden": 18,
+    "foto": "../assets/hd/nieve.jpg",
+    "alt": "Árboles y cerca cubiertos de nieve bajo un cielo azul",
+    "pie": "Silencio blanco",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "reunion",
+    "orden": 19,
+    "foto": "../assets/hd/reunion.jpg",
+    "alt": "Equipo conversa en una mesa frente a montañas",
+    "pie": "Conversar con otra vista",
+    "grupos": [
+      "corporativo"
+    ],
+    "referencial": true
+  },
+  {
+    "id": "torres-amanecer",
+    "orden": 20,
+    "foto": "../assets/hd/torres-amanecer.jpg",
+    "alt": "Torres de granito iluminadas por el sol junto a un lago",
+    "pie": "La primera luz",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": false
+  },
+  {
+    "id": "plato",
+    "orden": 21,
+    "foto": "../assets/hd/plato.jpg",
+    "alt": "Plato servido sobre cerámica oscura",
+    "pie": "Detalle de la mesa",
+    "grupos": [
+      "gastronomia"
+    ],
+    "referencial": true
+  },
+  {
+    "id": "torres-lago",
+    "orden": 22,
+    "foto": "../assets/hd/torres-lago.jpg",
+    "alt": "Montañas de granito reflejadas en un lago",
+    "pie": "Granito y agua",
+    "grupos": [
+      "naturaleza"
+    ],
+    "referencial": true
+  }
+]

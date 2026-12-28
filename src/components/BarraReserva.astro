@@ -1,0 +1,28 @@
+---
+/** Inicio rápido de una reserva. Es un formulario normal: lleva la elección a /reservar/ en la dirección. */
+import { getCollection } from 'astro:content';
+import { u } from '../data/sitio';
+interface Props { experiencia?: string; tarjeta?: boolean }
+const { experiencia, tarjeta } = Astro.props;
+const lista = (await getCollection('experiencias')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<form class:list={['c-barra', { tarjeta }]} action={u('/reservar/')} method="get" data-modulo="barra">
+  {experiencia
+    ? <input type="hidden" name="experiencia" value={experiencia} />
+    : <div class="campo"><label for="ba-e">Experiencia</label><select id="ba-e" name="experiencia"><option value="">Ayúdenme a elegir</option>{lista.map((e) => <option value={e.id}>{e.data.titulo}</option>)}</select></div>}
+  <div class="campo"><label for="ba-f">Fecha</label><input id="ba-f" name="desde" type="date" /></div>
+  <div class="campo"><label for="ba-p">Personas</label><input id="ba-p" name="personas" type="number" inputmode="numeric" min="1" max="99" value="2" /></div>
+  <button class="btn btn-lleno" type="submit">{tarjeta ? 'Reservar' : 'Comenzar reserva'}</button>
+</form>
+<style is:global>
+.c-barra {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 0.7fr) auto; gap: 16px 20px; align-items: end;
+  background: var(--blanco); color: var(--negro); padding: 24px; border: 1px solid var(--linea); border-bottom-right-radius: 40px;
+  .btn.btn-lleno { justify-content: center; background: var(--naranjo); color: var(--negro); }
+  .btn.btn-lleno:hover { background: var(--durazno); }
+  &.tarjeta { grid-template-columns: minmax(0, 1fr); padding: 0; border: 0; border-radius: 0; background: none; }
+  &.tarjeta .btn.btn-lleno { background: var(--negro); color: var(--blanco); }
+  &.tarjeta .btn.btn-lleno:hover { background: var(--blanco); color: var(--negro); }
+  @media (max-width: 900px) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); padding: 20px; .campo:first-child:not(:nth-last-child(3)) { grid-column: 1 / -1; } .btn { grid-column: 1 / -1; } }
+}
+</style>

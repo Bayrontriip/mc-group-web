@@ -1,0 +1,41 @@
+---
+/** Una comida contada en tres capas superpuestas. */
+import Foto from './Foto.astro';
+import mesa from '../assets/hd/mesa.jpg';
+import brindis from '../assets/hd/brindis.jpg';
+import plato from '../assets/hd/plato.jpg';
+const capas = [
+  { t: 'Llegar', x: 'Alguien te recibe por tu nombre. El resto del día queda afuera.', foto: brindis, alt: 'Tres personas brindan al atardecer', ref: true },
+  { t: 'Compartir', x: 'El plato llega al centro y la conversación cambia de tema.', foto: mesa, alt: 'Una persona sirve un plato en la mesa', ref: false },
+  { t: 'Quedarse', x: 'El detalle que nadie pidió y la sobremesa que se alarga.', foto: plato, alt: 'Plato servido sobre cerámica oscura', ref: true },
+];
+---
+<section class="c-capas" data-pestanas aria-labelledby="cap-t">
+  <div class="caja rejilla">
+    <div>
+      <h2 id="cap-t" class="t-medio">Una mesa tiene tres tiempos</h2>
+      <div role="tablist" aria-labelledby="cap-t" aria-orientation="vertical">
+        {capas.map((c, i) => <button role="tab" type="button" id={`cap-b${i}`} aria-controls={`cap-p${i}`}>{c.t}</button>)}
+      </div>
+    </div>
+    <div class="mazo">
+      {capas.map((c, i) => <div class="capa" id={`cap-p${i}`} data-panel data-on={i === 0 ? '' : undefined}><Foto src={c.foto} alt={c.alt} referencial={c.ref} sizes="(max-width: 860px) 90vw, 560px" /><h3 class="t-chico">{c.t}</h3><p>{c.x}</p></div>)}
+    </div>
+  </div>
+</section>
+<style is:global>
+.c-capas {
+  padding-block: clamp(24px, 4vw, 60px);
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 40px clamp(40px, 8vw, 140px); align-items: center; }
+  [role='tablist'] { flex-direction: column; align-items: flex-start; margin-top: 28px; }
+  [role='tab'] { font: 400 clamp(2.4rem, 6vw, 5.6rem)/1.12 var(--titulo); letter-spacing: -0.03em; color: color-mix(in srgb, #000 58%, #fff); transition: color 0.2s, translate 0.4s var(--sale); }
+  [role='tab']:hover { color: var(--negro); }
+  [role='tab'][aria-selected='true'] { color: var(--naranjo); font-weight: 600; translate: 0.35em 0; }
+  .capa[data-on] { animation: capa 0.55s var(--sale); }
+  .capa .foto { aspect-ratio: 1.08; border-top-left-radius: var(--curva); }
+  .capa h3 { margin-top: 22px; }
+  .capa p { margin-top: 6px; font-size: 1.15rem; }
+  @media (max-width: 860px) { .rejilla { grid-template-columns: 1fr; } [role='tablist'] { flex-direction: row; flex-wrap: wrap; gap: 0 28px; } [role='tab'] { font-size: 2rem; min-height: 48px; } [role='tab'][aria-selected='true'] { translate: 0; } }
+}
+@keyframes capa { from { opacity: 0; transform: translate(36px, 24px) rotate(2deg); } }
+</style>

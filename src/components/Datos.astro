@@ -1,0 +1,21 @@
+---
+/** Datos para responder: se usan igual en Reservar y en Contacto. */
+---
+<div class="c-datos">
+  <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="e-nombre" /><p class="error" id="e-nombre"></p></div>
+  <div class="campo"><label for="organizacion">Empresa (opcional)</label><input id="organizacion" name="organizacion" autocomplete="organization" /></div>
+  <fieldset class="grupo ancho">
+    <legend>¿Cómo prefieres que te respondan?</legend>
+    <div class="opciones">{['WhatsApp', 'Llamada', 'Correo'].map((m, i) => <label class="opcion"><input type="radio" name="medio" value={m} checked={i === 0} /><span>{m}</span></label>)}</div>
+  </fieldset>
+  <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="e-telefono" /><p class="error" id="e-telefono"></p></div>
+  <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo" /><p class="error" id="e-correo"></p></div>
+</div>
+<style is:global>
+.c-datos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;
+  .ancho { grid-column: 1 / -1; }
+  .grupo legend { margin-bottom: 12px; }
+  @media (max-width: 640px) { grid-template-columns: minmax(0, 1fr); }
+}
+</style>

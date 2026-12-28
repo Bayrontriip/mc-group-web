@@ -1,0 +1,125 @@
+---
+import Portada from '../components/Portada.astro';
+import Base from '../layouts/Base.astro';
+import RutaFranja from '../components/RutaFranja.astro';
+import Foto from '../components/Foto.astro';
+import Boton from '../components/Boton.astro';
+import Cierre from '../components/Cierre.astro';
+import moai from '../assets/hd/moai-recorte.webp';
+import volcan from '../assets/hd/volcan-atardecer.jpg';
+import cascada from '../assets/hd/cascada.jpg';
+const hitos = [
+  { a: '2012', t: 'Todo empieza a los 18', x: 'Claudia Meza comienza a trabajar en turismo. Aprende atendiendo pasajeros, gestionando servicios y, más adelante, en turismo corporativo.' },
+  { a: '2023', t: 'Una apuesta propia', x: 'Claudia deja su último trabajo dependiente y apuesta por su familia y su proyecto. En septiembre nace MC Group, como asesoría de viajes personalizada.' },
+  { a: '2023–2025', t: 'Construir con calma', x: 'Se ordena el modelo de negocio, la propuesta se amplía a viajeros particulares y se fortalecen las alianzas con proveedores.' },
+  { a: '2026', t: 'Una nueva etapa', x: 'Se formalizan las ventas y comienza el desafío de fortalecer la estructura comercial, digital y visual de MC Group.' },
+];
+const valores = [
+  ['Calidad', 'Cuidar el detalle que quizá nadie menciona, pero todos notan.'],
+  ['Compromiso', 'Hacerse cargo de lo que se ofrece.'],
+  ['Transparencia', 'Explicar costos y condiciones con claridad.'],
+  ['Vocación de servicio', 'Atender como a uno le gustaría que lo atendieran.'],
+  ['Honestidad', 'Decir también lo que no conviene.'],
+  ['Lealtad', 'Construir relaciones que duran más que un viaje.'],
+  ['Innovación', 'Buscar una forma mejor cuando la de siempre no alcanza.'],
+  ['Responsabilidad', 'Respetar a las personas, los lugares y los acuerdos.'],
+];
+---
+<Base clase="p-nosotros" titulo="Nosotros" descripcion="La historia de Claudia Meza y de MC Group Chile: más de una década en turismo y un proyecto propio desde 2023.">
+  <Portada titulo="La experiencia es el centro de todo" texto="MC Group es el espacio de Claudia Meza en el turismo: su experiencia profesional, laboral y personal puesta al servicio de quienes viajan." migas={[{ texto: 'Nosotros' }]} foto={moai} alt="Moái de perfil" forma="recorte" />
+
+  <section class="cronologia" data-pestanas aria-labelledby="cr-t">
+    <div class="caja">
+      <h2 id="cr-t" class="t-medio">Cuatro momentos del camino</h2>
+      <div role="tablist" aria-labelledby="cr-t">
+        {hitos.map((h, i) => <button type="button" role="tab" id={`cr-b${i}`} aria-controls={`cr-p${i}`}>{h.a}</button>)}
+      </div>
+      <div class="paneles">
+        {hitos.map((h, i) => <article data-panel data-on={i === 0 ? '' : undefined} id={`cr-p${i}`}><p class="anio" aria-hidden="true">{h.a}</p><div><h3 class="t-medio"><span class="solo-lector">{h.a}: </span>{h.t}</h3><p class="entrada">{h.x}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+
+
+  <RutaFranja forma="cordillera" />
+
+  <section class="escena oscuro" data-tono="oscuro">
+    <Foto src={volcan} alt="Volcán nevado bajo nubes encendidas por el atardecer" sizes="(max-width: 860px) 100vw, 50vw" class="foto-llena" />
+    <div>
+      <h2 class="t-enorme" data-rev>Misión</h2>
+      <p>Nuestro propósito es transmitir experiencias y convertirnos en un aliado estratégico para nuestros clientes, entregando un servicio cercano, cálido, de calidad y con un alto nivel de profesionalismo.</p>
+    </div>
+  </section>
+  <section class="escena invertida naranjo" data-tono="naranjo">
+    <Foto src={cascada} alt="Pequeña cascada entre rocas y pastos dorados" sizes="(max-width: 860px) 100vw, 50vw" class="foto-llena" />
+    <div>
+      <h2 class="t-enorme" data-rev>Visión</h2>
+      <p>Llegar a ser uno de los mejores operadores turísticos de Chile y ser reconocidos tanto a nivel nacional como internacional por la calidad de nuestros servicios, nuestros valores y ética profesional, la excelencia en la atención y la coherencia entre lo que prometemos y lo que entregamos.</p>
+    </div>
+  </section>
+
+  <section class="seccion valores" data-pestanas aria-labelledby="va-t">
+    <div class="caja rejilla">
+      <div class="lado">
+        <h2 id="va-t" class="t-chico">Lo que guía cada decisión</h2>
+        <div class="paneles">{valores.map(([v, x], i) => <div data-panel data-on={i === 0 ? '' : undefined} id={`va-p${i}`}><h3 class="t-chico">{v}</h3><p class="t-medio">{x}</p></div>)}</div>
+      </div>
+      <div role="tablist" aria-labelledby="va-t" aria-orientation="vertical">
+        {valores.map(([v], i) => <button type="button" role="tab" id={`va-b${i}`} aria-controls={`va-p${i}`}>{v}</button>)}
+      </div>
+    </div>
+  </section>
+
+  <Cierre titulo="Ahora ya sabes quién está detrás" texto="Mira cómo trabajamos o reserva tu primera experiencia." href="/como-trabajamos/" boton="Cómo trabajamos">
+    <Boton href="/contacto/" tipo="linea">Conversar con MC Group</Boton>
+  </Cierre>
+</Base>
+<style is:global>
+.p-nosotros {
+
+  .cronologia { padding-block: var(--aire); }
+  .cronologia [role='tablist'] { position: relative; justify-content: space-between; margin-top: 40px; }
+  .cronologia [role='tablist']::before, .cronologia [role='tablist']::after { content: ''; position: absolute; left: 0; right: 0; top: 12px; height: 3px; background: repeating-linear-gradient(90deg, var(--linea) 0 10px, transparent 10px 19px); }
+  .cronologia [role='tablist']::after { background: repeating-linear-gradient(90deg, var(--naranjo) 0 10px, transparent 10px 19px); clip-path: inset(0 calc(100% - var(--activo, 0) / 3 * 100%) 0 0); transition: clip-path 0.7s var(--sale); }
+  .cronologia [role='tab'] { position: relative; z-index: 1; padding-top: 38px; min-width: 60px; font: 600 1.15rem/1.2 var(--interfaz); text-align: left; }
+  .cronologia [role='tab']:nth-child(n + 2):not(:last-child) { text-align: center; }
+  .cronologia [role='tab']:last-child { text-align: right; }
+  .cronologia [role='tab']::before { content: ''; position: absolute; top: 2px; left: 0; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--naranjo); background: var(--blanco); transition: background-color 0.3s, transform 0.3s var(--sale); }
+  .cronologia [role='tab']:nth-child(n + 2):not(:last-child)::before { left: calc(50% - 12px); }
+  .cronologia [role='tab']:last-child::before { left: auto; right: 0; }
+  .cronologia [role='tab']:hover::before { transform: scale(1.2); }
+  .cronologia [role='tab'][aria-selected='true']::before { background: var(--naranjo); }
+  .cronologia article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px clamp(32px, 5vw, 90px); padding-top: clamp(28px, 4vw, 64px); min-height: 14rem; }
+  .cronologia article[data-on] .anio { animation: anio 0.6s var(--sale); }
+  .anio { max-width: none; font: 800 clamp(3.6rem, 11vw, 10rem)/0.86 var(--titulo); letter-spacing: -0.06em; white-space: nowrap; }
+  .cronologia article .entrada { margin-top: 14px; }
+
+  .escena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .escena .foto { height: 100%; min-height: min(92svh, 780px); max-width: 1044px; }
+  .escena > div { padding: var(--aire) var(--gut); align-self: center; }
+  .escena p { font: 400 clamp(1.2rem, 1.75vw, 1.65rem)/1.5 var(--titulo); margin-top: 32px; max-width: 34ch; }
+  .invertida .foto { order: 2; border-bottom-left-radius: var(--curva); justify-self: end; width: 100%; }
+
+  .valores .rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 110px); }
+  .valores .lado { position: sticky; top: calc(var(--cab) + 40px); align-self: start; }
+  .valores .paneles { margin-top: 28px; min-height: 9rem; }
+  .valores [data-panel][data-on] { animation: aparece-v 0.4s var(--sale); }
+  .valores [data-panel] h3 { color: var(--suave); }
+  .valores [data-panel] p { font-family: var(--titulo); font-weight: 400; line-height: 1.2; margin-top: 10px; }
+  .valores [role='tablist'] { flex-direction: column; align-items: flex-start; }
+  .valores [role='tab'] { text-align: left; font: 700 clamp(1.7rem, 4vw, 3.8rem)/1.24 var(--titulo); letter-spacing: -0.03em; transition: color 0.2s, translate 0.4s var(--sale); }
+  .valores [role='tab']:hover { color: var(--naranjo); }
+  .valores [role='tab'][aria-selected='true'] { color: var(--naranjo); font-weight: 600;  }
+  @media (max-width: 860px) {
+    .cronologia article, .escena, .valores .rejilla { grid-template-columns: 1fr; }
+    .cronologia article { min-height: 24rem; align-content: start; }
+    .cronologia [role='tab'] { font-size: 1rem; }
+    .escena { min-height: 0; }
+    .escena .foto { min-height: 0; height: 66svh; order: 0; }
+    .valores .lado { background: var(--blanco); z-index: 2; top: var(--cab); padding: 16px 0; }
+    .valores .paneles { margin-top: 10px; min-height: 7.5rem; }
+  }
+}
+@keyframes anio { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes aparece-v { from { opacity: 0; transform: translateY(14px); } }
+</style>
